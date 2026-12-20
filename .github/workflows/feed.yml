@@ -1,0 +1,31 @@
+name: sky-feed
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: sky-feed
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  feed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: node scripts/sky-feed/build-feed.js docs/v1
+      - name: Publish the file and the notes, whatever happened
+        if: always()
+        run: |
+          git config user.name "sky-feed"
+          git config user.email "sky-feed@users.noreply.github.com"
+          git add docs/v1
+          git diff --cached --quiet || git commit -m "feed $(date -u +%FT%TZ)"
+          git push
+      - name: Fail the run when the job said so
+        if: always()
+        run: node scripts/sky-feed/check-run.js docs/v1
