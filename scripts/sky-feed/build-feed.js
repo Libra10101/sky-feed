@@ -320,11 +320,18 @@ async function askCelestrak(notes, run, fetchImpl, nowMs) {
     const body = await ask(celestrak, run, stationUrl(satellite.noradId), fetchImpl, nowMs);
     if (body === null) continue;
     const read = readStation(body, satellite, nowMs);
-    if (read.ok) {
+    // A record `validateOmm` accepts may still break the file checker's own record rules (its size, for
+    // one). Held, it would be left out of every file and fail every run until CelesTrak's record changed
+    // (verify round 4, finding 2). It is judged here as the file would judge it, at the file's own instant.
+    const refused = read.ok
+      ? ommProblem({ slug: satellite.slug, kind: 'station', omm: read.omm }, parseUtc(isoSeconds(nowMs)))
+      : null;
+    if (read.ok && refused === null) {
       celestrak.stations[satellite.slug] = read.omm;
     } else {
       run.failed = true;
-      run.problems.push(`CelesTrak: ${satellite.slug}: ${read.why}. Its last good record is kept.`);
+      const why = read.ok ? `record rejected by the file's check (${refused.reason}): ${refused.detail}` : read.why;
+      run.problems.push(`CelesTrak: ${satellite.slug}: ${why}. Its last good record is kept.`);
     }
   }
   const page = await ask(celestrak, run, PAGE_URL, fetchImpl, nowMs);
