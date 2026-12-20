@@ -1,34 +1,34 @@
 {
   "version": 1,
-  "ranAt": "2026-12-20T21:20:57Z",
+  "ranAt": "2026-12-20T23:27:01Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-20T21:20:57Z",
+    "askedAt": "2026-12-20T23:27:01Z",
     "status": 200
   },
   "celestrak": {
     "nextAllowedAt": null,
     "asked": {
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON": {
-        "at": "2026-12-20T20:00:40Z",
+        "at": "2026-12-20T23:27:04Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=JSON": {
-        "at": "2026-12-20T20:00:53Z",
+        "at": "2026-12-20T23:27:04Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/": {
-        "at": "2026-12-20T20:01:04Z",
+        "at": "2026-12-20T23:27:04Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json": {
-        "at": "2026-12-20T15:06:25Z",
+        "at": "2026-12-20T23:27:04Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3&FORMAT=json": {
-        "at": "2026-12-20T15:06:25Z",
+        "at": "2026-12-20T23:27:04Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b10&FORMAT=json": {
@@ -40,28 +40,28 @@
       "iss": {
         "OBJECT_NAME": "ISS (ZARYA)",
         "OBJECT_ID": "1998-067A",
-        "EPOCH": "2026-12-20T09:58:30.321408",
-        "MEAN_MOTION": 15.49931469,
-        "ECCENTRICITY": 0.0006892,
-        "INCLINATION": 51.6318,
-        "RA_OF_ASC_NODE": 98.3758,
-        "ARG_OF_PERICENTER": 148.4938,
-        "MEAN_ANOMALY": 211.6465,
+        "EPOCH": "2026-12-20T13:04:11.832096",
+        "MEAN_MOTION": 15.4993196,
+        "ECCENTRICITY": 0.0006902,
+        "INCLINATION": 51.632,
+        "RA_OF_ASC_NODE": 97.7367,
+        "ARG_OF_PERICENTER": 149.1063,
+        "MEAN_ANOMALY": 211.0333,
         "EPHEMERIS_TYPE": 0,
         "CLASSIFICATION_TYPE": "U",
         "NORAD_CAT_ID": 25544,
         "ELEMENT_SET_NO": 999,
-        "REV_AT_EPOCH": 60062,
-        "BSTAR": 0.000073459,
-        "MEAN_MOTION_DOT": 0.00003729,
+        "REV_AT_EPOCH": 60064,
+        "BSTAR": 0.000070353684,
+        "MEAN_MOTION_DOT": 0.00003552,
         "MEAN_MOTION_DDOT": 0
       },
       "tiangong": {
         "OBJECT_NAME": "CSS (TIANHE)",
         "OBJECT_ID": "2021-035A",
-        "EPOCH": "2026-12-20T03:48:09.552960",
+        "EPOCH": "2026-12-20T03:48:09.553824",
         "MEAN_MOTION": 15.59346637,
-        "ECCENTRICITY": 0.0005333,
+        "ECCENTRICITY": 0.00053326,
         "INCLINATION": 41.47,
         "RA_OF_ASC_NODE": 271.7907,
         "ARG_OF_PERICENTER": 82.4358,
@@ -71,102 +71,87 @@
         "NORAD_CAT_ID": 48274,
         "ELEMENT_SET_NO": 999,
         "REV_AT_EPOCH": 32221,
-        "BSTAR": 0.0001125,
+        "BSTAR": 0.00011249563,
         "MEAN_MOTION_DOT": 0.00008805,
         "MEAN_MOTION_DDOT": 0
       }
     },
-    "entriesAt": "2026-12-20T20:00:19Z",
+    "entriesAt": "2026-12-20T23:27:01Z",
     "entries": [
       {
         "file": "starlink-g31-3",
-        "launch": "2026-12-20T21:00:00Z"
+        "launch": "2026-12-21T21:00:00Z"
       },
       {
-        "file": "starlink-g31-3b1",
-        "launch": "2026-12-20T21:01:29Z"
-      },
-      {
-        "file": "starlink-g31-3b2",
-        "launch": "2026-12-20T21:02:34Z"
-      },
-      {
-        "file": "starlink-g31-3b3",
-        "launch": "2026-12-20T21:02:43Z"
-      },
-      {
-        "file": "starlink-g31-3b4",
-        "launch": "2026-12-20T21:02:54Z"
-      },
-      {
-        "file": "starlink-g31-3b5",
-        "launch": "2026-12-20T21:03:11Z"
-      },
-      {
-        "file": "starlink-g31-3b6",
-        "launch": "2026-12-20T21:03:14Z"
-      },
-      {
-        "file": "starlink-g31-3b7",
-        "launch": "2026-12-20T21:03:59Z"
-      },
-      {
-        "file": "starlink-g31-3b8",
-        "launch": "2026-12-20T21:06:16Z"
-      },
-      {
-        "file": "starlink-g31-3b9",
-        "launch": "2026-12-20T21:08:09Z"
-      },
-      {
-        "file": "starlink-g31-3b10",
-        "launch": "2026-12-20T21:08:47Z"
+        "file": "starlink-g15-21",
+        "launch": "2026-12-23T20:02:00Z"
       }
     ],
     "files": {
       "starlink-g31-3": [
         {
           "OBJECT_NAME": "STARLINK-G31-3 SINGLE",
-          "OBJECT_ID": "2026-292B",
-          "EPOCH": "2026-12-20T22:01:51.810010",
-          "MEAN_MOTION": 16.01427771,
-          "ECCENTRICITY": 0.0009868,
+          "OBJECT_ID": "2026-290B",
+          "EPOCH": "2026-12-21T22:01:51.810010",
+          "MEAN_MOTION": 16.01427665,
+          "ECCENTRICITY": 0.000987,
           "INCLINATION": 30.5015,
-          "RA_OF_ASC_NODE": 183.9613,
-          "ARG_OF_PERICENTER": 358.5005,
-          "MEAN_ANOMALY": 349.4146,
+          "RA_OF_ASC_NODE": 184.9469,
+          "ARG_OF_PERICENTER": 358.5026,
+          "MEAN_ANOMALY": 349.4125,
           "EPHEMERIS_TYPE": 0,
           "CLASSIFICATION_TYPE": "C",
           "NORAD_CAT_ID": 72001,
           "ELEMENT_SET_NO": 0,
           "REV_AT_EPOCH": 1,
-          "BSTAR": 0.0012769,
-          "MEAN_MOTION_DOT": 0.0077068,
+          "BSTAR": 0.0012995,
+          "MEAN_MOTION_DOT": 0.0078454,
           "MEAN_MOTION_DDOT": 0,
           "RMS": "0.206",
           "DATA_SOURCE": "SpaceX-SV"
         }
       ],
-      "starlink-g31-3b10": [
+      "starlink-g15-21": [
         {
-          "OBJECT_NAME": "STARLINK-G31-3B10 SINGLE",
-          "OBJECT_ID": "2026-290B",
-          "EPOCH": "2026-12-20T22:10:38.810006",
-          "MEAN_MOTION": 16.01427385,
-          "ECCENTRICITY": 0.000984,
-          "INCLINATION": 30.5016,
-          "RA_OF_ASC_NODE": 186.1632,
-          "ARG_OF_PERICENTER": 358.5142,
-          "MEAN_ANOMALY": 349.4009,
+          "OBJECT_NAME": "STARLINK-G15-21 STACK",
+          "OBJECT_ID": "2026-296A",
+          "EPOCH": "2026-12-23T21:04:08.940000",
+          "MEAN_MOTION": 16.05985601,
+          "ECCENTRICITY": 0.0009048,
+          "INCLINATION": 70.0068,
+          "RA_OF_ASC_NODE": 108.3187,
+          "ARG_OF_PERICENTER": 257.8211,
+          "MEAN_ANOMALY": 116.3721,
+          "EPHEMERIS_TYPE": 0,
+          "CLASSIFICATION_TYPE": "C",
+          "NORAD_CAT_ID": 72000,
+          "ELEMENT_SET_NO": 0,
+          "REV_AT_EPOCH": 1,
+          "BSTAR": 0.000092919,
+          "MEAN_MOTION_DOT": 0.00068404,
+          "MEAN_MOTION_DDOT": 0,
+          "RMS": "0.098",
+          "DATA_SOURCE": "SpaceX-SV"
+        },
+        {
+          "OBJECT_NAME": "STARLINK-G15-21 SINGLE",
+          "OBJECT_ID": "2026-296B",
+          "EPOCH": "2026-12-23T21:04:08.940000",
+          "MEAN_MOTION": 16.05985275,
+          "ECCENTRICITY": 0.0008952,
+          "INCLINATION": 70.0067,
+          "RA_OF_ASC_NODE": 108.3187,
+          "ARG_OF_PERICENTER": 258.7694,
+          "MEAN_ANOMALY": 115.4233,
           "EPHEMERIS_TYPE": 0,
           "CLASSIFICATION_TYPE": "C",
           "NORAD_CAT_ID": 72001,
           "ELEMENT_SET_NO": 0,
           "REV_AT_EPOCH": 1,
-          "BSTAR": 0.0010479,
-          "MEAN_MOTION_DOT": 0.0063073,
+          "BSTAR": 0.0011293,
+          "MEAN_MOTION_DOT": 0.0084488,
           "MEAN_MOTION_DDOT": 0,
-          "RMS": "0.201",
+          "RMS": "0.109",
           "DATA_SOURCE": "SpaceX-SV"
         }
       ]
