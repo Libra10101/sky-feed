@@ -1,14 +1,12 @@
 {
   "version": 1,
-  "ranAt": "2026-12-21T20:41:00Z",
-  "failed": true,
+  "ranAt": "2026-12-21T21:25:43Z",
+  "failed": false,
   "fileWritten": true,
-  "problems": [
-    "Launch Library: no answer. The held launches are published."
-  ],
+  "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-21T20:41:00Z",
-    "status": 0
+    "askedAt": "2026-12-21T21:25:43Z",
+    "status": 200
   },
   "celestrak": {
     "nextAllowedAt": "2026-12-22T19:47:44Z",
@@ -237,6 +235,7 @@
   },
   "unknownRockets": [
     "Ariane 62",
+    "Kuaizhou 1A",
     "Long March 4B",
     "Smart Dragon 3"
   ]
