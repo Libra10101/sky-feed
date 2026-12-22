@@ -9,16 +9,22 @@ const { isPlainRocketName } = require('./validateFeed');
  * which the app shows as "Rocket", and is written into the job's notes so that a
  * person can add it: one line, by hand, after reading it.
  *
- * It starts with the nine names in the recorded answer of 18 Dec 2026.
+ * It started with the nine names in the recorded answer of 18 Dec 2026. Three
+ * more seen in Launch Library on 20 and 21 Dec were added with Kennett's approval
+ * (21 Dec 2026, item 8 of night-sky-next). This is the one list: the v1 and the
+ * v2 file both take their rocket names from it.
  */
 const ROCKETS = Object.freeze({
+  'Ariane 62': 'Ariane 62',
   Electron: 'Electron',
   'Falcon 9': 'Falcon 9',
   'Kinetica 1': 'Kinetica 1',
   'Kuaizhou 11': 'Kuaizhou 11',
   'Long March 2C': 'Long March 2C',
+  'Long March 4B': 'Long March 4B',
   'Long March 6A': 'Long March 6A',
   'Long March 8A': 'Long March 8A',
+  'Smart Dragon 3': 'Smart Dragon 3',
   Starship: 'Starship',
   'Vega-C': 'Vega-C',
 });

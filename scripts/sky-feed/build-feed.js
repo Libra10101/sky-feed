@@ -2,13 +2,19 @@
 /**
  * The sky feed job: one run. Ask, join, assemble, check, write.
  *
- *   node scripts/sky-feed/build-feed.js <folder>
+ *   node scripts/sky-feed/build-feed.js <folder> [<second folder>]
  *
  * It writes two files into <folder>:
  *
  *   sky-feed.json    the one small public file every phone reads (version 1).
  *                    Written only when it passes lib/validateFeed.js.
  *   job-state.json   the job's own notes. Written on every run, whatever happened.
+ *
+ * Given a second folder, it then writes the version 2 file there too
+ * (`docs/specs/ns-next-8-feed-v2.md`): only after the v1 file is written, from a
+ * copy of the same feed with the bright satellites added (lib/bright.js). Nothing
+ * about version 2 ever fails the run or changes the v1 file: its problems go into
+ * the notes as `v2Problems`. With one folder nothing of version 2 happens.
  *
  * It exits 0 whatever happened to the run, so that the step after it publishes
  * the notes: the notes are what make the job keep quiet towards CelesTrak on the
@@ -39,6 +45,9 @@ const { chooseEntry, singleRecord } = require('./lib/join');
 const { assembleFeed, assembleHeld } = require('./lib/assemble');
 const { validateFeedText, ommProblem, parseUtc } = require('./lib/validateFeed');
 const { ROCKETS, notedText, notedNames } = require('./lib/rockets');
+const { askBright, loadHeldBright } = require('./lib/bright');
+const { assembleV2 } = require('./lib/assembleV2');
+const { validateFeedV2Text, feedV2ToFile } = require('./lib/validateFeedV2');
 
 const FEED_FILE = 'sky-feed.json';
 const NOTES_FILE = 'job-state.json';
@@ -233,6 +242,8 @@ function loadNotes(text) {
       if (groupOfFile(file) !== null && Array.isArray(records)) to.files[file] = records;
     }
   }
+  // Version 2's held bright records: an additive part, so the notes stay version 1.
+  if (isRecord(from.bright)) to.bright = loadHeldBright(from.bright);
   if (Array.isArray(parsed.unknownRockets)) notes.unknownRockets = notedNames(parsed.unknownRockets);
   return notes;
 }
@@ -396,6 +407,36 @@ function leaveOutBadSatellites(feed, run) {
   }
 }
 
+/**
+ * Version 2, after v1 is done: the bright asks, the v2 file and its check. Every problem goes into
+ * `v2Problems`; nothing here touches the run's `failed` or `problems`, or the v1 file.
+ *
+ * @param v1Feed the run's v1 feed object, or null when it could not be assembled
+ */
+async function writeV2({ v1Feed, notes, fetchImpl, now, nowMs, v2, v2Problems }) {
+  if (v1Feed === null) {
+    v2Problems.push('The v2 file was not written: the v1 feed could not be assembled in this run.');
+    return;
+  }
+  // The bright asks share the run's budget, measured from the run instant, under their own state.
+  const brightState = { failed: false, problems: [], now };
+  brightState.outOfTime = budget(brightState, nowMs);
+  try {
+    const bright = await askBright({ celestrak: notes.celestrak, state: brightState, fetchImpl, nowMs });
+    const assembled = assembleV2(v1Feed, bright);
+    const verdict = validateFeedV2Text(`${JSON.stringify(assembled)}\n`, nowMs);
+    if (!verdict.ok) {
+      v2Problems.push(`The v2 file was not written: it does not pass the v2 check (${verdict.reason}): ${verdict.detail}`);
+      return;
+    }
+    for (const d of verdict.dropped) v2Problems.push(`v2: left out ${d.record} (${d.reason}).`);
+    for (const id of verdict.unlinked) v2Problems.push(`v2: launch ${id} is published without its satellite.`);
+    v2.writeText(FEED_FILE, `${JSON.stringify(feedV2ToFile(verdict.feed))}\n`);
+  } finally {
+    v2Problems.unshift(...brightState.problems);
+  }
+}
+
 function tidyNotes(notes, nowMs) {
   const celestrak = notes.celestrak;
   for (const [url, last] of Object.entries(celestrak.asked)) {
@@ -417,10 +458,12 @@ function tidyNotes(notes, nowMs) {
  * @param readText  `(name) => string`, throwing when the file is not there
  * @param writeText `(name, text) => void`
  * @param rockets   the list of rocket names; the tests hand in a shorter one
+ * @param v2        the second folder, `{ readText, writeText }`, optional: without it nothing of
+ *                  version 2 happens, and the notes hold no `v2Problems`
  * @returns `{ failed, fileWritten, notesWritten, feed, notes }`. It does not throw, unless the clock
  *          itself does.
  */
-async function run({ fetchImpl, now, readText, writeText, rockets = ROCKETS }) {
+async function run({ fetchImpl, now, readText, writeText, rockets = ROCKETS, v2 }) {
   const nowMs = now();
   const published = readPublished(readText);
   const before = readNotes(readText, published.there);
@@ -441,6 +484,8 @@ async function run({ fetchImpl, now, readText, writeText, rockets = ROCKETS }) {
   }
   let feed = null;
   let fileWritten = false;
+  /** The v1 feed object, once assembled and its bad satellites left out: what v2 is copied from. */
+  let v1Feed = null;
 
   try {
     const held = loadHeld(published.text);
@@ -467,6 +512,7 @@ async function run({ fetchImpl, now, readText, writeText, rockets = ROCKETS }) {
     }
 
     leaveOutBadSatellites(feed, state);
+    v1Feed = feed;
     // The text is what is checked and what is written: its length is the file's length (64,000 at most).
     const text = `${JSON.stringify(feed)}\n`;
     const verdict = validateFeedText(text, nowMs);
@@ -480,6 +526,17 @@ async function run({ fetchImpl, now, readText, writeText, rockets = ROCKETS }) {
   } catch (err) {
     state.failed = true;
     state.problems.push(`The run broke: ${err instanceof Error ? err.message : String(err)}`);
+  }
+
+  // Version 2 only once the v1 file is written, or is known not to be.
+  if (v2 !== undefined) {
+    const v2Problems = [];
+    try {
+      await writeV2({ v1Feed, notes, fetchImpl, now, nowMs, v2, v2Problems });
+    } catch (err) {
+      v2Problems.push(`The v2 file was not written: ${err instanceof Error ? err.message : String(err)}`);
+    }
+    notes.v2Problems = notedProblems(v2Problems);
   }
 
   notes.ranAt = isoSeconds(nowMs);
@@ -512,20 +569,31 @@ async function main(argv, deps) {
   try {
     const folder = argv[0];
     if (typeof folder !== 'string' || folder === '') {
-      log('Usage: node scripts/sky-feed/build-feed.js <folder>. Nothing was asked and nothing was written.');
+      log('Usage: node scripts/sky-feed/build-feed.js <folder> [<second folder>]. Nothing was asked and nothing was written.');
       return 0;
     }
     const fs = deps.fs || require('fs');
     const path = deps.path || require('path');
     fs.mkdirSync(folder, { recursive: true });
+    const second = argv[1];
+    let v2;
+    if (typeof second === 'string' && second !== '') {
+      fs.mkdirSync(second, { recursive: true });
+      v2 = {
+        readText: (name) => fs.readFileSync(path.join(second, name), 'utf8'),
+        writeText: (name, text) => fs.writeFileSync(path.join(second, name), text),
+      };
+    }
     const result = await run({
       fetchImpl: deps.fetchImpl,
       now: deps.now,
       rockets: deps.rockets,
       readText: (name) => fs.readFileSync(path.join(folder, name), 'utf8'),
       writeText: (name, text) => fs.writeFileSync(path.join(folder, name), text),
+      ...(v2 === undefined ? {} : { v2 }),
     });
     for (const problem of result.notes.problems) log(problem);
+    for (const problem of result.notes.v2Problems || []) log(`v2: ${problem}`);
     if (!result.notesWritten) {
       log(`sky-feed: ${result.fileWritten ? 'file written' : 'file NOT written'}; the notes were NOT written: FAILED.`);
     } else {
