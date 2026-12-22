@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "ranAt": "2026-12-22T10:22:12Z",
+  "ranAt": "2026-12-22T10:27:56Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-22T10:22:12Z",
+    "askedAt": "2026-12-22T10:27:56Z",
     "status": 200
   },
   "celestrak": {
@@ -231,12 +231,11 @@
           "DATA_SOURCE": "SpaceX-SV"
         }
       ]
-    }
+    },
+    "bright": {}
   },
   "unknownRockets": [
-    "Ariane 62",
-    "Kuaizhou 1A",
-    "Long March 4B",
-    "Smart Dragon 3"
-  ]
+    "Kuaizhou 1A"
+  ],
+  "v2Problems": []
 }
