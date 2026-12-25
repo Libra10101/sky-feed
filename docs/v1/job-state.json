@@ -1,30 +1,30 @@
 {
   "version": 1,
-  "ranAt": "2026-12-25T12:22:14Z",
+  "ranAt": "2026-12-25T12:52:13Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-25T12:22:14Z",
+    "askedAt": "2026-12-25T12:52:13Z",
     "status": 200
   },
   "celestrak": {
     "nextAllowedAt": "2026-12-25T12:22:37Z",
     "asked": {
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON": {
-        "at": "2026-12-24T12:22:27Z",
-        "status": 0
+        "at": "2026-12-25T12:52:14Z",
+        "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=JSON": {
-        "at": "2026-12-24T09:52:16Z",
+        "at": "2026-12-25T12:52:14Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/": {
-        "at": "2026-12-24T09:52:16Z",
+        "at": "2026-12-25T12:52:15Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json": {
-        "at": "2026-12-24T09:52:16Z",
+        "at": "2026-12-25T12:52:15Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3&FORMAT=json": {
@@ -36,11 +36,11 @@
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=20580&FORMAT=JSON": {
-        "at": "2026-12-24T02:52:13Z",
+        "at": "2026-12-25T12:52:15Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=53807&FORMAT=JSON": {
-        "at": "2026-12-24T02:52:13Z",
+        "at": "2026-12-25T12:52:15Z",
         "status": 200
       }
     },
@@ -48,43 +48,43 @@
       "iss": {
         "OBJECT_NAME": "ISS (ZARYA)",
         "OBJECT_ID": "1998-067A",
-        "EPOCH": "2026-12-23T23:04:57.873216",
-        "MEAN_MOTION": 15.49970573,
-        "ECCENTRICITY": 0.0006726,
-        "INCLINATION": 51.6328,
-        "RA_OF_ASC_NODE": 80.8067,
-        "ARG_OF_PERICENTER": 160.5949,
-        "MEAN_ANOMALY": 199.5297,
+        "EPOCH": "2026-12-25T04:28:58.967040",
+        "MEAN_MOTION": 15.499865,
+        "ECCENTRICITY": 0.0006737,
+        "INCLINATION": 51.6324,
+        "RA_OF_ASC_NODE": 74.7365,
+        "ARG_OF_PERICENTER": 165.0456,
+        "MEAN_ANOMALY": 195.0733,
         "EPHEMERIS_TYPE": 0,
         "CLASSIFICATION_TYPE": "U",
         "NORAD_CAT_ID": 25544,
         "ELEMENT_SET_NO": 999,
-        "REV_AT_EPOCH": 60117,
-        "BSTAR": 0.000093929,
-        "MEAN_MOTION_DOT": 0.00004904,
+        "REV_AT_EPOCH": 60136,
+        "BSTAR": 0.00011495376,
+        "MEAN_MOTION_DOT": 0.00006108,
         "MEAN_MOTION_DDOT": 0
       },
       "tiangong": {
         "OBJECT_NAME": "CSS (TIANHE)",
         "OBJECT_ID": "2021-035A",
-        "EPOCH": "2026-12-23T20:57:10.197216",
-        "MEAN_MOTION": 15.59410516,
-        "ECCENTRICITY": 0.00054106,
-        "INCLINATION": 41.4691,
-        "RA_OF_ASC_NODE": 249.2337,
-        "ARG_OF_PERICENTER": 117.8272,
-        "MEAN_ANOMALY": 242.3115,
+        "EPOCH": "2026-12-25T03:41:36.029472",
+        "MEAN_MOTION": 15.59440846,
+        "ECCENTRICITY": 0.00055518,
+        "INCLINATION": 41.4684,
+        "RA_OF_ASC_NODE": 241.4549,
+        "ARG_OF_PERICENTER": 129.722,
+        "MEAN_ANOMALY": 230.4108,
         "EPHEMERIS_TYPE": 0,
         "CLASSIFICATION_TYPE": "U",
         "NORAD_CAT_ID": 48274,
         "ELEMENT_SET_NO": 999,
-        "REV_AT_EPOCH": 32279,
-        "BSTAR": 0.00012222274,
-        "MEAN_MOTION_DOT": 0.0000962,
+        "REV_AT_EPOCH": 32299,
+        "BSTAR": 0.00016256648,
+        "MEAN_MOTION_DOT": 0.00012928,
         "MEAN_MOTION_DDOT": 0
       }
     },
-    "entriesAt": "2026-12-24T09:52:14Z",
+    "entriesAt": "2026-12-25T12:52:13Z",
     "entries": [
       {
         "file": "starlink-g15-21",
@@ -181,39 +181,39 @@
       "hubble": {
         "OBJECT_NAME": "HST",
         "OBJECT_ID": "1990-037B",
-        "EPOCH": "2026-12-23T17:49:20.957088",
-        "MEAN_MOTION": 15.32678551,
-        "ECCENTRICITY": 0.000237,
-        "INCLINATION": 28.4714,
-        "RA_OF_ASC_NODE": 223.1278,
-        "ARG_OF_PERICENTER": 90.7779,
-        "MEAN_ANOMALY": 269.3089,
+        "EPOCH": "2026-12-24T21:57:05.315040",
+        "MEAN_MOTION": 15.3268676,
+        "ECCENTRICITY": 0.00023661,
+        "INCLINATION": 28.4712,
+        "RA_OF_ASC_NODE": 215.0933,
+        "ARG_OF_PERICENTER": 102.3366,
+        "MEAN_ANOMALY": 257.7496,
         "EPHEMERIS_TYPE": 0,
         "CLASSIFICATION_TYPE": "U",
         "NORAD_CAT_ID": 20580,
         "ELEMENT_SET_NO": 999,
-        "REV_AT_EPOCH": 81766,
-        "BSTAR": 0.000075509,
-        "MEAN_MOTION_DOT": 0.00002686,
+        "REV_AT_EPOCH": 81784,
+        "BSTAR": 0.00010208866,
+        "MEAN_MOTION_DOT": 0.00003552,
         "MEAN_MOTION_DDOT": 0
       },
       "bluewalker-3": {
         "OBJECT_NAME": "BLUEWALKER-3",
         "OBJECT_ID": "2022-111AL",
-        "EPOCH": "2026-12-23T01:16:19.426368",
-        "MEAN_MOTION": 15.40374128,
-        "ECCENTRICITY": 0.00072674,
-        "INCLINATION": 53.2271,
-        "RA_OF_ASC_NODE": 225.8759,
-        "ARG_OF_PERICENTER": 58.5025,
-        "MEAN_ANOMALY": 301.6691,
+        "EPOCH": "2026-12-24T23:59:15.332928",
+        "MEAN_MOTION": 15.40388829,
+        "ECCENTRICITY": 0.00073366,
+        "INCLINATION": 53.2264,
+        "RA_OF_ASC_NODE": 216.7083,
+        "ARG_OF_PERICENTER": 63.5345,
+        "MEAN_ANOMALY": 296.6412,
         "EPHEMERIS_TYPE": 0,
         "CLASSIFICATION_TYPE": "U",
         "NORAD_CAT_ID": 53807,
         "ELEMENT_SET_NO": 999,
-        "REV_AT_EPOCH": 23929,
-        "BSTAR": 0.000056834481,
-        "MEAN_MOTION_DOT": 0.00001925,
+        "REV_AT_EPOCH": 23959,
+        "BSTAR": 0.000088875401,
+        "MEAN_MOTION_DOT": 0.00003243,
         "MEAN_MOTION_DDOT": 0
       }
     }
