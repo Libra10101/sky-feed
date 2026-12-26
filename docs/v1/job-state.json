@@ -1,12 +1,14 @@
 {
   "version": 1,
-  "ranAt": "2026-12-26T15:15:17Z",
-  "failed": false,
+  "ranAt": "2026-12-26T15:22:12Z",
+  "failed": true,
   "fileWritten": true,
-  "problems": [],
+  "problems": [
+    "Launch Library: no answer. The held launches are published."
+  ],
   "launchLibrary": {
-    "askedAt": "2026-12-26T15:15:17Z",
-    "status": 200
+    "askedAt": "2026-12-26T15:22:12Z",
+    "status": 0
   },
   "celestrak": {
     "nextAllowedAt": "2026-12-27T03:52:37Z",
