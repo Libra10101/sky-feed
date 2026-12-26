@@ -1,15 +1,17 @@
 {
   "version": 1,
-  "ranAt": "2026-12-26T03:22:13Z",
-  "failed": false,
+  "ranAt": "2026-12-26T03:52:25Z",
+  "failed": true,
   "fileWritten": true,
-  "problems": [],
+  "problems": [
+    "CelesTrak: no answer for https://celestrak.org/NORAD/elements/supplemental/. Nothing more is asked of it before 2026-12-27T03:52:37Z."
+  ],
   "launchLibrary": {
-    "askedAt": "2026-12-26T03:22:13Z",
+    "askedAt": "2026-12-26T03:52:25Z",
     "status": 200
   },
   "celestrak": {
-    "nextAllowedAt": "2026-12-25T12:22:37Z",
+    "nextAllowedAt": "2026-12-27T03:52:37Z",
     "asked": {
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON": {
         "at": "2026-12-26T02:52:14Z",
@@ -20,8 +22,8 @@
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/": {
-        "at": "2026-12-26T01:22:14Z",
-        "status": 200
+        "at": "2026-12-26T03:52:27Z",
+        "status": 0
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json": {
         "at": "2026-12-26T01:22:14Z",
