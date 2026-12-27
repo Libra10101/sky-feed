@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "ranAt": "2026-12-27T19:52:15Z",
+  "ranAt": "2026-12-27T20:22:11Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-27T19:52:15Z",
+    "askedAt": "2026-12-27T20:22:11Z",
     "status": 200
   },
   "celestrak": {
@@ -29,10 +29,6 @@
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3&FORMAT=json": {
         "at": "2026-12-23T00:22:29Z",
-        "status": 200
-      },
-      "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g31-3b10&FORMAT=json": {
-        "at": "2026-12-20T20:01:10Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=20580&FORMAT=JSON": {
