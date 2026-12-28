@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "ranAt": "2026-12-28T23:22:14Z",
+  "ranAt": "2026-12-28T23:52:13Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-28T23:22:14Z",
+    "askedAt": "2026-12-28T23:52:13Z",
     "status": 200
   },
   "celestrak": {
@@ -16,11 +16,11 @@
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=JSON": {
-        "at": "2026-12-28T21:22:24Z",
+        "at": "2026-12-28T23:52:14Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/": {
-        "at": "2026-12-28T21:22:24Z",
+        "at": "2026-12-28T23:52:15Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json": {
@@ -80,59 +80,9 @@
         "MEAN_MOTION_DDOT": 0
       }
     },
-    "entriesAt": "2026-12-28T21:22:23Z",
-    "entries": [
-      {
-        "file": "starlink-g15-21",
-        "launch": "2026-12-26T22:28:02Z"
-      }
-    ],
-    "files": {
-      "starlink-g15-21": [
-        {
-          "OBJECT_NAME": "STARLINK-G15-21 STACK",
-          "OBJECT_ID": "2026-297A",
-          "EPOCH": "2026-12-26T23:30:10.939997",
-          "MEAN_MOTION": 16.05985646,
-          "ECCENTRICITY": 0.0009049,
-          "INCLINATION": 70.0068,
-          "RA_OF_ASC_NODE": 147.8839,
-          "ARG_OF_PERICENTER": 257.8202,
-          "MEAN_ANOMALY": 116.373,
-          "EPHEMERIS_TYPE": 0,
-          "CLASSIFICATION_TYPE": "C",
-          "NORAD_CAT_ID": 72000,
-          "ELEMENT_SET_NO": 0,
-          "REV_AT_EPOCH": 1,
-          "BSTAR": 0.000089303,
-          "MEAN_MOTION_DOT": 0.00065738,
-          "MEAN_MOTION_DDOT": 0,
-          "RMS": "0.097",
-          "DATA_SOURCE": "SpaceX-SV"
-        },
-        {
-          "OBJECT_NAME": "STARLINK-G15-21 SINGLE",
-          "OBJECT_ID": "2026-297B",
-          "EPOCH": "2026-12-26T23:30:10.939997",
-          "MEAN_MOTION": 16.0598604,
-          "ECCENTRICITY": 0.0008984,
-          "INCLINATION": 70.0067,
-          "RA_OF_ASC_NODE": 147.8839,
-          "ARG_OF_PERICENTER": 258.7664,
-          "MEAN_ANOMALY": 115.4263,
-          "EPHEMERIS_TYPE": 0,
-          "CLASSIFICATION_TYPE": "C",
-          "NORAD_CAT_ID": 72001,
-          "ELEMENT_SET_NO": 0,
-          "REV_AT_EPOCH": 1,
-          "BSTAR": 0.001031,
-          "MEAN_MOTION_DOT": 0.0077017,
-          "MEAN_MOTION_DDOT": 0,
-          "RMS": "0.106",
-          "DATA_SOURCE": "SpaceX-SV"
-        }
-      ]
-    },
+    "entriesAt": "2026-12-28T23:52:13Z",
+    "entries": [],
+    "files": {},
     "bright": {
       "hubble": {
         "OBJECT_NAME": "HST",
