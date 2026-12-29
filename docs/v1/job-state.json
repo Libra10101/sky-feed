@@ -1,13 +1,11 @@
 {
   "version": 1,
-  "ranAt": "2026-12-29T05:52:29Z",
-  "failed": true,
+  "ranAt": "2026-12-29T06:22:11Z",
+  "failed": false,
   "fileWritten": true,
-  "problems": [
-    "CelesTrak: no answer for https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON. Nothing more is asked of it before 2026-12-30T05:52:40Z."
-  ],
+  "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-29T05:52:29Z",
+    "askedAt": "2026-12-29T06:22:11Z",
     "status": 200
   },
   "celestrak": {
