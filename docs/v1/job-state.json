@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "ranAt": "2026-12-29T02:52:12Z",
+  "ranAt": "2026-12-29T03:22:12Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-29T02:52:12Z",
+    "askedAt": "2026-12-29T03:22:12Z",
     "status": 200
   },
   "celestrak": {
@@ -124,8 +124,6 @@
       }
     }
   },
-  "unknownRockets": [
-    "Soyuz 2.1b/Fregat"
-  ],
+  "unknownRockets": [],
   "v2Problems": []
 }
