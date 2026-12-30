@@ -1,26 +1,26 @@
 {
   "version": 1,
-  "ranAt": "2026-12-30T08:22:13Z",
+  "ranAt": "2026-12-30T08:37:27Z",
   "failed": false,
   "fileWritten": true,
   "problems": [],
   "launchLibrary": {
-    "askedAt": "2026-12-30T08:22:13Z",
+    "askedAt": "2026-12-30T08:37:27Z",
     "status": 200
   },
   "celestrak": {
     "nextAllowedAt": "2026-12-30T05:52:40Z",
     "asked": {
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=25544&FORMAT=JSON": {
-        "at": "2026-12-30T06:22:15Z",
+        "at": "2026-12-30T08:37:28Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/gp.php?CATNR=48274&FORMAT=JSON": {
-        "at": "2026-12-30T06:22:15Z",
+        "at": "2026-12-30T08:37:28Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/": {
-        "at": "2026-12-30T06:22:15Z",
+        "at": "2026-12-30T08:37:28Z",
         "status": 200
       },
       "https://celestrak.org/NORAD/elements/supplemental/sup-gp.php?FILE=starlink-g15-21&FORMAT=json": {
@@ -40,9 +40,9 @@
       "iss": {
         "OBJECT_NAME": "ISS (ZARYA)",
         "OBJECT_ID": "1998-067A",
-        "EPOCH": "2026-12-29T15:14:59.331552",
+        "EPOCH": "2026-12-29T15:14:59.330688",
         "MEAN_MOTION": 15.50047456,
-        "ECCENTRICITY": 0.00064597,
+        "ECCENTRICITY": 0.000646,
         "INCLINATION": 51.6327,
         "RA_OF_ASC_NODE": 52.693,
         "ARG_OF_PERICENTER": 180.8721,
@@ -52,7 +52,7 @@
         "NORAD_CAT_ID": 25544,
         "ELEMENT_SET_NO": 999,
         "REV_AT_EPOCH": 60205,
-        "BSTAR": 0.00012183894,
+        "BSTAR": 0.00012184,
         "MEAN_MOTION_DOT": 0.00006517,
         "MEAN_MOTION_DDOT": 0
       },
@@ -76,7 +76,7 @@
         "MEAN_MOTION_DDOT": 0
       }
     },
-    "entriesAt": "2026-12-30T06:22:13Z",
+    "entriesAt": "2026-12-30T08:37:27Z",
     "entries": [],
     "files": {},
     "bright": {
